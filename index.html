@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoRutina — App de habitos ecologicos</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #081A10 0%, #0F2D1C 40%, #1A4D2E 100%);
+    min-height: 100vh;
+    color: #FFFFFF;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .nav-brand-icon {
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .nav-brand-icon img {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #FFFFFF; }
+
+  main { padding: 24px 24px 60px; }
+
+  .hero {
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 0 20px;
+  }
+  .hero-icon {
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+    margin-bottom: 28px;
+    overflow: hidden;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .hero-icon img {
+    max-width: 260px;
+    height: auto;
+    display: block;
+  }
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 36px;
+    color: #FFFFFF;
+  }
+
+  .download-section {
+    max-width: 520px;
+    margin: 0 auto 72px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+    padding: 44px 36px;
+    text-align: center;
+  }
+  .download-section h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0D2818;
+    margin-bottom: 10px;
+  }
+  .download-section .desc {
+    font-size: 14px;
+    color: #6B7280;
+    margin-bottom: 28px;
+    line-height: 1.7;
+  }
+  .btn-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #28C76F, #4CAF6E);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 16px 40px;
+    border-radius: 28px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(40,199,111,0.4);
+  }
+  .btn-download:active {
+    transform: translateY(0);
+  }
+  .btn-download svg {
+    width: 20px;
+    height: 20px;
+  }
+  .meta-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #9CA3AF;
+  }
+  .meta-info span { display: flex; align-items: center; gap: 4px; }
+
+  .features {
+    max-width: 900px;
+    margin: 0 auto 72px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 32px 22px;
+    text-align: center;
+    transition: transform 0.25s, background 0.25s;
+  }
+  .feature-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-5px);
+  }
+  .feature-card svg {
+    display: block;
+    margin: 0 auto 16px;
+    width: 38px;
+    height: 38px;
+    color: #A7F3D0;
+  }
+  .feature-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  .team {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .team-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .team-card:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+  }
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4CAF6E, #66D98B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+  }
+  .team-card h4 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .footer {
+    max-width: 1100px;
+    margin: 72px auto 0;
+    padding: 24px 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+
+
+  @media (max-width: 640px) {
+    .nav { padding: 14px 18px; }
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 12px; }
+    .hero { padding-top: 20px; }
+    .hero p { font-size: 15px; }
+    .features { grid-template-columns: 1fr; gap: 14px; }
+    .team { grid-template-columns: 1fr; gap: 14px; }
+    .download-section { padding: 32px 20px; }
+    .download-section h2 { font-size: 20px; }
+    .meta-info { flex-direction: column; gap: 4px; align-items: center; }
+    .footer { flex-direction: column; gap: 10px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <div class="nav-brand-icon"><img src="./Logo.png" alt="EcoRutina"></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#descargar">Descargar</a></li>
+    <li><a href="#funciones">Funciones</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <div class="hero-icon"><img src="./Logo.png" alt="EcoRutina"></div>
+    <p>La aplicacion que te ayuda a construir habitos sostenibles mientras cuidas el planeta, un dia a la vez.</p>
+  </section>
+
+  <section class="download-section" id="descargar">
+    <h2>Descarga la app</h2>
+    <p class="desc">Escanea el codigo QR con tu celular o descarga directamente el archivo APK para instalar EcoRutina en tu dispositivo Android.</p>
+    <a href="./apk/EcoRutina.apk" class="btn-download" download="EcoRutina.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Descargar APK
+    </a>
+    <div class="meta-info">
+      <span>Version 1.0</span>
+      <span>7 MB</span>
+      <span>Android 8.0+</span>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="funciones">Funciones principales</h2>
+
+  <section class="features">
+    <div class="feature-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+      </svg>
+      <h3>Completa rutinas diarias</h3>
+      <p>Registra acciones ecologicas cada dia y manten tu racha de compromiso con el medio ambiente.</p>
+    </div>
+    <div class="feature-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      <h3>Gana EcoPuntos</h3>
+      <p>Acumula puntos por cada habito completado, sube de nivel y desbloquea logros ambientales.</p>
+    </div>
+    <div class="feature-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-9-9"/>
+        <path d="M21 3v6h-6"/>
+        <path d="M12 7v5l3 3"/>
+      </svg>
+      <h3>Mide tu impacto</h3>
+      <p>Visualiza el ahorro de CO2 que generas con tus rutinas y ve el cambio que estas creando.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="equipo">Equipo del proyecto</h2>
+
+  <section class="team">
+    <div class="team-card">
+      <div class="team-avatar">JJ</div>
+      <h4>Jhojan David<br>Jacome Montejo</h4>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">JM</div>
+      <h4>Juan Sebastian<br>Moreno Rizo</h4>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">JH</div>
+      <h4>Josue<br>Herrera Quintero</h4>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>EcoRutina 2026</span>
+</footer>
+
+</body>
+</html>
